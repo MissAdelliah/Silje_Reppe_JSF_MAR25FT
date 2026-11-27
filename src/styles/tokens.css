@@ -1,0 +1,54 @@
+:root {
+  /* Brand colours */
+  --color-text: #67645f;
+  --color-primary: #67645f;
+  --color-heading: #514e49;
+  --color-icon: #514e49;
+  --color-category: #514e49;
+  --color-background: #ffffff;
+  --color-surface: #f1f0ec;
+  --color-surface-secondary: #ebecf0;
+  --color-panel: rgb(241 240 236 / 50%);
+  --color-promotion: #edf5f7;
+  --color-ink: #060a0b;
+  --color-border: #67645f;
+
+  /* Feedback colours */
+  --color-success: #35634a;
+  --color-success-background: #eaf3ed;
+  --color-error: #a83232;
+  --color-error-background: #fbeaea;
+  --color-warning: #805b24;
+  --color-warning-background: #fcf3e3;
+  --color-disabled: #8a8782;
+
+  /* Typography */
+  --font-family: 'Inter', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999rem;
+
+  /* Layout */
+  --content-width: 94rem;
+  --product-grid-width: 55rem;
+  --header-width: 75rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
