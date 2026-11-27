@@ -18,10 +18,13 @@
 }
 
 .navigation {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: var(--space-3xl);
+  justify-items: center;
+  gap: var(--space-lg);
+
+  width: min(100%, 32rem);
 }
 
 .navigation a {
@@ -43,7 +46,7 @@
   }
 
   .navigation {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
 
