@@ -1,7 +1,18 @@
+import { BrowserRouter, Routes, Route } from 'react-router';
+
+import Layout from './components/layout/Layout';
+import HomePage from './pages/HomePage';
+import NotFoundPage from './pages/NotFoundPage';
+
 export default function App() {
   return (
-    <main id="main-content">
-      <h1>ShopIT</h1>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
