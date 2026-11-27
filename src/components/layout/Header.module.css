@@ -1,0 +1,186 @@
+.header {
+  background-color: var(--color-surface);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas: 'logo shop search contact cart';
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 4rem);
+
+  max-width: var(--header-width);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.logoLink {
+  grid-area: logo;
+}
+
+.logo {
+  width: 12rem;
+  height: auto;
+}
+
+.shopLink {
+  grid-area: shop;
+}
+
+.search {
+  grid-area: search;
+  min-width: 0;
+}
+
+.contactLink {
+  grid-area: contact;
+}
+
+.cartLink {
+  position: relative;
+  grid-area: cart;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shopLink,
+.contactLink,
+.cartLink {
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.shopLink:hover,
+.contactLink:hover,
+.cartLink:hover,
+.active {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Desktop shopping bag */
+
+.bagIcon {
+  display: none;
+  position: absolute;
+  top: 65%;
+  right: -0.6rem;
+
+  font-size: 1.25rem;
+  color: var(--color-icon);
+
+  transform-origin: 50% 5%;
+  transform: rotate(10deg);
+}
+
+.bagIcon.swinging {
+  display: inline-block;
+  animation: bagSwing 1.5s ease-in-out infinite;
+}
+
+@keyframes bagSwing {
+  0%,
+  100% {
+    transform: rotate(15deg);
+  }
+
+  50% {
+    transform: rotate(-15deg);
+  }
+}
+
+.menuToggle {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 48rem) {
+  .container {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas:
+      'menu logo cart'
+      'mobile-menu mobile-menu mobile-menu'
+      'search search search';
+
+    column-gap: var(--space-md);
+    row-gap: var(--space-md);
+
+    padding-top: calc(var(--space-xl) + env(safe-area-inset-top, 0px));
+    padding-bottom: var(--space-md);
+  }
+
+  .logo {
+    width: 8rem;
+  }
+
+  .shopLink,
+  .contactLink,
+  .cartLabel {
+    display: none;
+  }
+
+  .menuToggle,
+  .cartLink {
+    display: grid;
+    place-items: center;
+
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--color-background);
+    color: var(--color-icon);
+  }
+
+  .menuToggle {
+    grid-area: menu;
+    justify-self: start;
+  }
+
+  .cartLink {
+    justify-self: end;
+  }
+
+  .cartLink.active {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  .bagIcon {
+    display: inline-block;
+    position: static;
+    font-size: 1.25rem;
+    color: inherit;
+    transform: none;
+  }
+
+  .bagIcon.swinging {
+    animation: none;
+  }
+
+  .menuIcon,
+  .closeIcon {
+    grid-area: 1 / 1;
+    transition:
+      transform var(--transition-normal),
+      opacity var(--transition-normal);
+  }
+
+  .closeIcon {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+
+  .menuOpen .menuIcon {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  .menuOpen .closeIcon {
+    opacity: 1;
+    transform: rotate(0);
+  }
+}

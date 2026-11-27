@@ -13,7 +13,7 @@
 }
 
 .logo {
-  width: 10.5rem;
+  width: 12rem;
   height: auto;
 }
 
@@ -39,7 +39,7 @@
 
 @media (max-width: 48rem) {
   .logo {
-    width: 4.5rem;
+    width: 8rem;
   }
 
   .navigation {
