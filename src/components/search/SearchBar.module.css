@@ -1,0 +1,77 @@
+.searchBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  padding: 0.625rem var(--space-md);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.field:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.submit {
+  display: none;
+  padding: 0.625rem var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-sm));
+  left: 0;
+  right: 0;
+  z-index: 20;
+  overflow: hidden;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-surface-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 12%);
+}
+
+.message {
+  padding: var(--space-md);
+  text-align: center;
+}
+
+@media (max-width: 48rem) {
+  .field {
+    border: 0;
+    border-radius: var(--radius-pill);
+  }
+
+  .submit {
+    display: block;
+  }
+}
