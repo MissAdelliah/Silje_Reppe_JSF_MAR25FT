@@ -64,8 +64,44 @@
   padding: var(--space-md);
   text-align: center;
 }
+.input::-webkit-search-cancel-button {
+  appearance: none;
+  display: none;
+}
+
+.clearButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-icon);
+
+  transition: background-color var(--transition-fast);
+}
+
+.clearButton span {
+  font-size: 1.125rem;
+}
+
+@media (hover: hover) {
+  .clearButton:hover {
+    background-color: var(--color-promotion);
+  }
+}
 
 @media (max-width: 48rem) {
+  .clearButton {
+    width: 2rem;
+    height: 2rem;
+  }
+
   .field {
     border: 0;
     border-radius: var(--radius-pill);

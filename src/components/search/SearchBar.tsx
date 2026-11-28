@@ -1,17 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-
 import { useProducts } from '../../hooks/useProducts';
 import { filterProductsBySearch } from '../../utils/filtering';
 import SearchResults from './SearchResults';
-
 import styles from './SearchBar.module.css';
 
 export default function SearchBar() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-
+  const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('search') ?? '');
   const [isOpen, setIsOpen] = useState(false);
 
@@ -42,6 +39,21 @@ export default function SearchBar() {
       document.removeEventListener('pointerdown', handleOutsideClick);
     };
   }, [isOpen]);
+
+  function handleClear() {
+    setQuery('');
+    inputRef.current?.focus();
+    setIsOpen(false);
+
+    if (searchParams.has('search')) {
+      const params = new URLSearchParams(searchParams);
+
+      params.delete('search');
+      params.delete('page');
+
+      setSearchParams(params);
+    }
+  }
 
   function handleSearch() {
     const searchTerm = query.trim();
@@ -104,6 +116,19 @@ export default function SearchBar() {
             setIsOpen(true);
           }}
         />
+
+        {query && (
+          <button
+            type="button"
+            className={styles.clearButton}
+            aria-label="Clear search"
+            onClick={handleClear}
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">
+              close
+            </span>
+          </button>
+        )}
       </div>
 
       <button type="submit" className={styles.submit}>
