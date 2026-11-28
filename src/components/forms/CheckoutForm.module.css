@@ -50,8 +50,16 @@
   gap: var(--space-xl);
 }
 
+/* Submit button */
+
 .submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+
   width: 100%;
+  min-height: 3.5rem;
   padding: 1rem;
 
   border: 1px solid var(--color-primary);
@@ -64,11 +72,12 @@
   transition:
     background-color var(--transition-normal),
     color var(--transition-normal),
-    transform var(--transition-normal);
+    transform var(--transition-normal),
+    opacity var(--transition-normal);
 }
 
 @media (hover: hover) {
-  .submit:hover {
+  .submit:not(:disabled):hover {
     background-color: var(--color-promotion);
     color: var(--color-primary);
     font-weight: var(--font-weight-semibold);
@@ -76,9 +85,17 @@
   }
 }
 
-.submit:active {
+.submit:not(:disabled):active {
   transform: translateY(0);
 }
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.85;
+  transform: none;
+}
+
+/* Mobile */
 
 @media (max-width: 48rem) {
   .form {
@@ -92,5 +109,9 @@
 
   .paymentField {
     font-size: 0.875rem;
+  }
+
+  .submit {
+    font-size: 1rem;
   }
 }

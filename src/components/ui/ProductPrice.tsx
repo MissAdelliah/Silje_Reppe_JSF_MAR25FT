@@ -1,7 +1,6 @@
 import type { Product } from '../../types/product';
 import { formatCurrency } from '../../utils/currency';
 import { getProductPrice, hasDiscount } from '../../utils/pricing';
-
 import styles from './ProductPrice.module.css';
 
 interface ProductPriceProps {

@@ -1,7 +1,5 @@
 import { Link, useLocation } from 'react-router';
-
 import type { CompletedOrder } from '../types/order';
-
 import styles from './CheckoutSuccessPage.module.css';
 
 interface ConfirmationState {

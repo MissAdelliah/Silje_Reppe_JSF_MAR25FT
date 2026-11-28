@@ -1,12 +1,9 @@
 import { Outlet } from 'react-router';
 import { Toaster } from 'react-hot-toast';
-
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-
 import Header from './Header';
 import Footer from './Footer';
 import Snowfall from '../effects/Snowfall';
-
 import styles from './Layout.module.css';
 
 export default function Layout() {

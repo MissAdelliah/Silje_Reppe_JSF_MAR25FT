@@ -1,11 +1,8 @@
 import { Link, useParams } from 'react-router';
-
 import { useProduct } from '../hooks/useProduct';
-
 import ProductGallery from '../components/products/ProductGallery';
 import ProductDetails from '../components/products/ProductDetails';
 import ProductReviews from '../components/products/ProductReviews';
-
 import styles from './ProductPage.module.css';
 
 export default function ProductPage() {

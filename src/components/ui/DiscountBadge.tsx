@@ -1,6 +1,5 @@
 import type { Product } from '../../types/product';
 import { getDiscountPercentage, hasDiscount } from '../../utils/pricing';
-
 import styles from './DiscountBadge.module.css';
 
 interface DiscountBadgeProps {

@@ -1,9 +1,7 @@
 import { Link } from 'react-router';
-
 import type { Product } from '../../types/product';
 import { formatCurrency } from '../../utils/currency';
 import { getProductPrice, hasDiscount } from '../../utils/pricing';
-
 import styles from './SearchResults.module.css';
 
 interface SearchResultsProps {

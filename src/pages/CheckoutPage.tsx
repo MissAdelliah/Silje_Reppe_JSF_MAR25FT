@@ -17,29 +17,33 @@ export default function CheckoutPage() {
     null,
   );
 
+  const isProcessing = completedOrder !== null;
+
   useEffect(() => {
     if (!completedOrder) return;
 
-    clearCart();
+    const timeout = window.setTimeout(() => {
+      clearCart();
 
-    navigate('/checkout/success', {
-      state: { order: completedOrder },
-      replace: true,
-    });
+      navigate('/checkout/success', {
+        state: { order: completedOrder },
+        replace: true,
+      });
+    }, 600);
+
+    return () => window.clearTimeout(timeout);
   }, [completedOrder, clearCart, navigate]);
 
   function handlePlaceOrder() {
+    if (isProcessing || items.length === 0) return;
+
     setCompletedOrder({
       items: items.map((item) => ({ ...item })),
       total: getCartTotals(items).subtotal,
     });
   }
 
-  if (completedOrder) {
-    return <p role="status">Completing your order...</p>;
-  }
-
-  if (items.length === 0) {
+  if (items.length === 0 && !isProcessing) {
     return <Navigate to="/cart" replace />;
   }
 
@@ -49,10 +53,13 @@ export default function CheckoutPage() {
         <section>
           <h1 className={styles.heading}>Payment Details</h1>
 
-          <CheckoutForm onPlaceOrder={handlePlaceOrder} />
+          <CheckoutForm
+            onPlaceOrder={handlePlaceOrder}
+            isProcessing={isProcessing}
+          />
         </section>
 
-        <OrderSummary items={items} />
+        <OrderSummary items={completedOrder?.items ?? items} />
       </div>
     </div>
   );

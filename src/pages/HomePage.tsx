@@ -1,24 +1,18 @@
 import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-
 import { useProducts } from '../hooks/useProducts';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-
 import ProductGrid from '../components/products/ProductGrid';
 import ProductToolbar from '../components/products/ProductToolbar';
 import Pagination from '../components/ui/Pagination';
-
 import { getCategory, filterProductsByCategory } from '../utils/categories';
-
 import {
   getSortOption,
   filterProductsBySearch,
   sortProducts,
   type SortOption,
 } from '../utils/filtering';
-
 import { getPage, getPageCount, paginate } from '../utils/pagination';
-
 import styles from './HomePage.module.css';
 
 export default function HomePage() {

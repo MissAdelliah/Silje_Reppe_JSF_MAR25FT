@@ -1,5 +1,4 @@
 import ContactForm from '../components/forms/ContactForm';
-
 import styles from './ContactPage.module.css';
 
 const campaignImage =

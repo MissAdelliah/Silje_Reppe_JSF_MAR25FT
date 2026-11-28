@@ -1,6 +1,5 @@
 import type { Product } from '../../types/product';
 import DiscountBadge from '../ui/DiscountBadge';
-
 import styles from './ProductGallery.module.css';
 
 interface ProductGalleryProps {

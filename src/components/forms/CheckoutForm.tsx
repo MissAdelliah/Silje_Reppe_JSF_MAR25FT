@@ -1,19 +1,22 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-
 import {
   checkoutSchema,
   type CheckoutFormData,
 } from '../../schemas/checkoutSchema';
-
 import FormField from './FormField';
+import Spinner from '../ui/Spinner';
 import styles from './CheckoutForm.module.css';
 
 interface CheckoutFormProps {
   onPlaceOrder: () => void;
+  isProcessing: boolean;
 }
 
-export default function CheckoutForm({ onPlaceOrder }: CheckoutFormProps) {
+export default function CheckoutForm({
+  onPlaceOrder,
+  isProcessing,
+}: CheckoutFormProps) {
   const {
     register,
     handleSubmit,
@@ -35,7 +38,7 @@ export default function CheckoutForm({ onPlaceOrder }: CheckoutFormProps) {
       onSubmit={handleSubmit(() => onPlaceOrder())}
       noValidate
     >
-      <fieldset className={styles.section}>
+      <fieldset className={styles.section} disabled={isProcessing}>
         <legend>Contact &amp; Delivery</legend>
 
         <FormField
@@ -70,6 +73,8 @@ export default function CheckoutForm({ onPlaceOrder }: CheckoutFormProps) {
       <fieldset className={styles.section}>
         <legend>Card Details</legend>
 
+        <p className={styles.notice}>Demo payment only.</p>
+
         <div className={styles.paymentField}>
           <span>Card Number</span>
           <div className={styles.demoValue}>•••• •••• •••• 4242</div>
@@ -88,8 +93,15 @@ export default function CheckoutForm({ onPlaceOrder }: CheckoutFormProps) {
         </div>
       </fieldset>
 
-      <button type="submit" className={styles.submit}>
-        Place order
+      <button
+        type="submit"
+        className={styles.submit}
+        disabled={isProcessing}
+        aria-busy={isProcessing}
+      >
+        {isProcessing && <Spinner />}
+
+        {isProcessing ? 'Completing order...' : 'Place order'}
       </button>
     </form>
   );

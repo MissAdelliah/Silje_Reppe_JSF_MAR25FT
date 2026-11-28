@@ -1,8 +1,6 @@
 import { Link } from 'react-router';
-
 import { useProducts } from '../../hooks/useProducts';
 import { getDiscountPercentage } from '../../utils/pricing';
-
 import styles from './PromotionBanner.module.css';
 
 export default function PromotionBanner() {
