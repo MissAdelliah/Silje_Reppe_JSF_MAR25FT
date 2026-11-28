@@ -1,0 +1,16 @@
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.current {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+}
+
+.original {
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+}

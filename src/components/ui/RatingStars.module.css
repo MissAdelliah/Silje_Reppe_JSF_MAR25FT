@@ -1,0 +1,16 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+
+  color: var(--color-text);
+}
+
+.stars {
+  display: inline-flex;
+  letter-spacing: 0.0625rem;
+}
+
+.count {
+  font-size: 0.875rem;
+}
