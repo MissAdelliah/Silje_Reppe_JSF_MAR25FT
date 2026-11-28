@@ -27,7 +27,7 @@ export default function PromotionBanner() {
         <div className={styles.track} aria-hidden="true">
           {[0, 1].map((group) => (
             <div key={group} className={styles.group}>
-              {Array.from({ length: 4 }, (_, index) => (
+              {Array.from({ length: 3 }, (_, index) => (
                 <span key={index} className={styles.message}>
                   <strong>{title}</strong> {message}
                 </span>

@@ -1,0 +1,111 @@
+.page {
+  width: 100%;
+  max-width: var(--content-width);
+
+  margin-inline: auto;
+  padding: var(--space-3xl) var(--space-lg);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+
+  padding: clamp(3rem, 6vw, 6rem) var(--space-lg);
+
+  background-color: var(--color-panel);
+  text-align: center;
+}
+
+.panel h1 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.icon {
+  font-size: 3rem;
+  animation: confirmation 400ms ease-out;
+}
+
+.status {
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+
+  margin-block: var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.image {
+  width: 6rem;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.button {
+  width: 100%;
+  max-width: 29rem;
+  padding: 1rem;
+
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-background);
+
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition:
+    transform var(--transition-normal),
+    background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-0.1875rem);
+    background-color: var(--color-promotion);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+@keyframes confirmation {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 48rem) {
+  .page {
+    max-width: 28rem;
+    padding: var(--space-lg);
+  }
+
+  .panel {
+    padding: var(--space-xl) 0;
+    background-color: transparent;
+  }
+
+  .icon {
+    font-size: 2.5rem;
+  }
+
+  .status {
+    font-size: 0.875rem;
+  }
+}
