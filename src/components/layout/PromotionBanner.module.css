@@ -13,7 +13,6 @@
 .track {
   display: flex;
   width: max-content;
-
   animation: billboard 60s linear infinite;
 }
 
@@ -56,8 +55,20 @@
 }
 
 @media (max-width: 48rem) {
+  .group {
+    --banner-gap: 5rem;
+  }
+
   .message {
     font-size: 1rem;
+  }
+
+  .message:nth-child(n + 3) {
+    display: none;
+  }
+
+  .track {
+    animation-duration: 30s;
   }
 }
 

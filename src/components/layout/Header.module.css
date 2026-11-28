@@ -80,6 +80,10 @@
   animation: bagSwing 1.5s ease-in-out infinite;
 }
 
+.cartCount {
+  display: none;
+}
+
 @keyframes bagSwing {
   0%,
   100% {
@@ -135,6 +139,10 @@
     border-radius: 50%;
     background-color: var(--color-background);
     color: var(--color-icon);
+
+    transition:
+      background-color var(--transition-normal),
+      color var(--transition-normal);
   }
 
   .menuToggle {
@@ -146,7 +154,8 @@
     justify-self: end;
   }
 
-  .cartLink.active {
+  .cartLink.active,
+  .cartLink.hasItems {
     background-color: var(--color-primary);
     color: var(--color-background);
   }
@@ -154,13 +163,34 @@
   .bagIcon {
     display: inline-block;
     position: static;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     color: inherit;
     transform: none;
   }
 
   .bagIcon.swinging {
     animation: none;
+  }
+
+  .cartCount {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+
+    display: grid;
+    place-items: center;
+
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding-inline: 0.25rem;
+
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-regular);
+    font-variant-numeric: tabular-nums;
   }
 
   .menuIcon,

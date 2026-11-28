@@ -1,0 +1,48 @@
+.selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+
+  min-height: 3.125rem;
+
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-ink);
+}
+
+.selector button {
+  height: 100%;
+  min-height: 3rem;
+  padding: 0;
+
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+
+  font-size: 1.25rem;
+
+  transition: background-color var(--transition-fast);
+}
+
+.selector button:not(:disabled):active {
+  background-color: var(--color-promotion);
+}
+
+.selector button:disabled {
+  opacity: 0.4;
+}
+
+.quantity {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 48rem) {
+  .selector {
+    border-radius: var(--radius-pill);
+  }
+
+  .selector button {
+    border-radius: var(--radius-pill);
+  }
+}

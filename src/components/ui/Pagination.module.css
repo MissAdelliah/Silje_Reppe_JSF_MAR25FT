@@ -1,0 +1,41 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+
+  margin-top: var(--space-3xl);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text);
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.button:not(:disabled):hover {
+  background-color: var(--color-surface);
+}
+
+.button.active,
+.button.active:hover {
+  background-color: var(--color-category);
+  color: var(--color-background);
+}
+
+.button:disabled {
+  opacity: 0.4;
+}

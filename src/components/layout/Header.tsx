@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
-
 import logo from '../../assets/logo.svg';
+import { useCartStore } from '../../stores/cartStore';
 import SearchBar from '../search/SearchBar';
 import CategoryNav from './CategoryNav';
 import MobileMenu from './MobileMenu';
-
-import styles from './Header.module.css';
 import PromotionBanner from './PromotionBanner';
+import styles from './Header.module.css';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const itemCount = useCartStore((state) =>
+    state.items.reduce((total, item) => total + item.quantity, 0),
+  );
+
+  const hasItems = itemCount > 0;
 
   function closeMenu() {
     setIsMenuOpen(false);
@@ -69,20 +74,32 @@ export default function Header() {
 
         <NavLink
           to="/cart"
-          aria-label="Shopping cart"
+          aria-label={`Shopping cart, ${itemCount} ${
+            itemCount === 1 ? 'item' : 'items'
+          }`}
           onClick={closeMenu}
           className={({ isActive }) =>
-            `${styles.cartLink} ${isActive ? styles.active : ''}`
+            `${styles.cartLink} ${isActive ? styles.active : ''} ${
+              hasItems ? styles.hasItems : ''
+            }`
           }
         >
           <span className={styles.cartLabel}>Cart</span>
 
           <span
-            className={`material-symbols-outlined ${styles.bagIcon}`}
+            className={`material-symbols-outlined ${styles.bagIcon} ${
+              hasItems ? styles.swinging : ''
+            }`}
             aria-hidden="true"
           >
             shopping_bag
           </span>
+
+          {hasItems && (
+            <span className={styles.cartCount} aria-hidden="true">
+              {itemCount}
+            </span>
+          )}
         </NavLink>
       </div>
 

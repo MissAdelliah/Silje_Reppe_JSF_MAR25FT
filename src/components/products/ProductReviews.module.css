@@ -1,0 +1,137 @@
+.reviews {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: var(--space-lg) clamp(2rem, 5vw, 6rem);
+
+  margin-top: var(--space-xl);
+  padding: clamp(1.5rem, 4vw, 4rem);
+
+  background-color: var(--color-panel);
+  border-radius: var(--radius-lg);
+}
+
+.heading {
+  grid-column: 1 / -1;
+  font-size: 1.25rem;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.average {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+
+  font-size: 1.25rem;
+}
+
+.score {
+  font-size: 4rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+.distribution {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  margin: var(--space-md) 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.ratingRow {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.progress {
+  height: 0.75rem;
+  overflow: hidden;
+
+  background-color: rgb(103 100 95 / 30%);
+  border-radius: var(--radius-pill);
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: inherit;
+
+  transition: width var(--transition-normal);
+}
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.review {
+  padding: var(--space-xl);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.reviewHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+
+  margin-bottom: var(--space-md);
+}
+
+.username {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.reviewText {
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+@media (max-width: 48rem) {
+  .reviews {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-width: 24rem;
+    margin: var(--space-3xl) auto;
+    padding: 0;
+
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  .heading {
+    font-size: 1rem;
+  }
+
+  .score {
+    font-size: 3.5rem;
+  }
+
+  .review {
+    padding: var(--space-lg);
+    font-size: 0.875rem;
+  }
+
+  .ratingRow {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+}
