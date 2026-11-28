@@ -1,11 +1,9 @@
 import { Link } from 'react-router';
-
 import type { Product } from '../../types/product';
-
 import DiscountBadge from '../ui/DiscountBadge';
 import ProductPrice from '../ui/ProductPrice';
 import RatingStars from '../ui/RatingStars';
-
+import AddToCartButton from '../ui/AddToCartButton';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
@@ -26,6 +24,10 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <div className={styles.discount}>
           <DiscountBadge product={product} />
+        </div>
+
+        <div className={styles.quickAdd}>
+          <AddToCartButton product={product} quantity={1} variant="quick" />
         </div>
       </div>
 

@@ -10,6 +10,11 @@
   color: var(--color-heading);
 }
 
+.required {
+  margin-inline-start: 0.25rem;
+  color: var(--color-error);
+}
+
 .input {
   width: 100%;
   min-height: 2.75rem;

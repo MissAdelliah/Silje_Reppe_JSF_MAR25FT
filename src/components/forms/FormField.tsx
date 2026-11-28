@@ -1,5 +1,4 @@
 import type { UseFormRegisterReturn } from 'react-hook-form';
-
 import styles from './FormField.module.css';
 
 interface FormFieldProps {
@@ -29,6 +28,9 @@ export default function FormField({
     <div className={styles.field}>
       <label htmlFor={id} className={styles.label}>
         {label}
+        <span className={styles.required} aria-hidden="true">
+          *
+        </span>
       </label>
 
       {multiline ? (

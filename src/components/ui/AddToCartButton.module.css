@@ -17,6 +17,23 @@
     box-shadow var(--transition-normal);
 }
 
+/* Quick add to cart */
+
+.button.quick {
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  font-size: 0.875rem;
+  text-transform: none;
+}
+
+/* Interactions */
+
 @media (hover: hover) {
   .button:hover {
     background-color: var(--color-promotion);
@@ -26,6 +43,11 @@
     transform: translateY(-0.1875rem);
     box-shadow: 0 4px 10px rgb(0 0 0 / 12%);
   }
+
+  .button.quick:hover {
+    border-color: var(--color-border);
+    transform: translateY(-0.125rem);
+  }
 }
 
 .button:active {
@@ -33,9 +55,15 @@
   box-shadow: none;
 }
 
+/* Mobile */
+
 @media (max-width: 48rem) {
   .button {
     border-radius: var(--radius-pill);
     font-size: 1rem;
+  }
+
+  .button.quick {
+    font-size: 0.75rem;
   }
 }

@@ -1,7 +1,6 @@
 .page {
   width: 100%;
   max-width: var(--content-width);
-
   margin-inline: auto;
   padding: var(--space-3xl) var(--space-lg);
 }
@@ -10,7 +9,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-xl);
+  gap: var(--space-3xl);
 
   padding: clamp(3rem, 6vw, 6rem) var(--space-lg);
 
@@ -18,18 +17,38 @@
   text-align: center;
 }
 
-.panel h1 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
 }
 
 .icon {
-  font-size: 3rem;
-  animation: confirmation 400ms ease-out;
+  font-size: 2.75rem;
+  color: var(--color-primary);
+
+  animation: confirmation 450ms ease-out;
 }
 
 .status {
+  font-size: 1rem;
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.message h1 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.message p {
+  font-weight: var(--font-weight-semibold);
 }
 
 .products {
@@ -38,7 +57,7 @@
   justify-content: center;
   gap: var(--space-md);
 
-  margin-block: var(--space-lg);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -50,23 +69,32 @@
   border-radius: var(--radius-md);
 }
 
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  width: min(100%, 29rem);
+}
+
 .button {
+  display: block;
   width: 100%;
-  max-width: 29rem;
   padding: 1rem;
 
   border: 1px solid var(--color-primary);
   background-color: var(--color-primary);
   color: var(--color-background);
 
-  text-align: center;
+  font-size: 1.125rem;
   text-decoration: none;
   text-transform: uppercase;
+  text-align: center;
 
   transition:
-    transform var(--transition-normal),
     background-color var(--transition-normal),
-    color var(--transition-normal);
+    color var(--transition-normal),
+    transform var(--transition-normal);
 }
 
 @media (hover: hover) {
@@ -97,15 +125,32 @@
   }
 
   .panel {
+    gap: var(--space-xl);
     padding: var(--space-xl) 0;
     background-color: transparent;
   }
 
+  .intro {
+    gap: var(--space-lg);
+  }
+
   .icon {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
 
   .status {
     font-size: 0.875rem;
+  }
+
+  .message h1 {
+    font-size: 1.5rem;
+  }
+
+  .message p {
+    font-size: 0.875rem;
+  }
+
+  .button {
+    font-size: 1rem;
   }
 }

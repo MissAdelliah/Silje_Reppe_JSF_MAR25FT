@@ -1,16 +1,20 @@
 import toast from 'react-hot-toast';
 import type { Product } from '../../types/product';
 import { useCartStore } from '../../stores/cartStore';
+import { formatCurrency } from '../../utils/currency';
+import { getProductPrice } from '../../utils/pricing';
 import styles from './AddToCartButton.module.css';
 
 interface AddToCartButtonProps {
   product: Product;
   quantity: number;
+  variant?: 'default' | 'quick';
 }
 
 export default function AddToCartButton({
   product,
   quantity,
+  variant = 'default',
 }: AddToCartButtonProps) {
   const addItem = useCartStore((state) => state.addItem);
 
@@ -21,8 +25,15 @@ export default function AddToCartButton({
   }
 
   return (
-    <button type="button" className={styles.button} onClick={handleAddToCart}>
+    <button
+      type="button"
+      className={`${styles.button} ${variant === 'quick' ? styles.quick : ''}`}
+      onClick={handleAddToCart}
+    >
       Add to cart
+      {variant === 'quick' && (
+        <strong> - {formatCurrency(getProductPrice(product))}</strong>
+      )}
     </button>
   );
 }

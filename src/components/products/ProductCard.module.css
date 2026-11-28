@@ -1,8 +1,11 @@
 .card {
   position: relative;
+  isolation: isolate;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+
   min-width: 0;
 }
 
@@ -20,6 +23,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .discount {
@@ -46,12 +50,8 @@
 .link::after {
   position: absolute;
   inset: 0;
+  z-index: 1;
   content: '';
-}
-
-.link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
 }
 
 .rating {
@@ -63,8 +63,46 @@
   font-size: 0.875rem;
 }
 
+/* Quick add to cart */
+
+.quickAdd {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  padding: var(--space-md);
+
+  background-color: rgb(241 240 236 / 55%);
+
+  transition:
+    opacity var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quickAdd {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+
+  .card:hover .quickAdd,
+  .card:focus-within .quickAdd {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
 @media (max-width: 48rem) {
   .discount {
     left: var(--space-sm);
+  }
+
+  .quickAdd {
+    padding: var(--space-sm);
   }
 }

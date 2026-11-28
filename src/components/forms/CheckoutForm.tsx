@@ -70,10 +70,6 @@ export default function CheckoutForm({ onPlaceOrder }: CheckoutFormProps) {
       <fieldset className={styles.section}>
         <legend>Card Details</legend>
 
-        <p className={styles.notice}>
-          Demo payment only. No real payment will be processed.
-        </p>
-
         <div className={styles.paymentField}>
           <span>Card Number</span>
           <div className={styles.demoValue}>•••• •••• •••• 4242</div>
