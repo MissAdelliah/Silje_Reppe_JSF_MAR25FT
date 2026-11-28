@@ -1,0 +1,85 @@
+.banner {
+  overflow: hidden;
+  background-color: var(--color-promotion);
+  color: var(--color-heading);
+}
+
+.viewport {
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+
+  animation: billboard 60s linear infinite;
+}
+
+.group {
+  --banner-gap: clamp(2rem, 5vw, 5rem);
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--banner-gap);
+
+  min-width: 100vw;
+  padding: var(--space-md) calc(var(--banner-gap) / 2);
+}
+
+.message {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.message strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.viewport:hover .track,
+.viewport:focus-visible .track {
+  animation-play-state: paused;
+}
+
+@keyframes billboard {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 48rem) {
+  .message {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: 100%;
+    animation: none;
+  }
+
+  .group {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .message {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .group:not(:first-child),
+  .message:not(:first-child) {
+    display: none;
+  }
+}

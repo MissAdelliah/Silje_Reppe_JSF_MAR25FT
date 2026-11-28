@@ -3,9 +3,11 @@ import { Link, NavLink } from 'react-router';
 
 import logo from '../../assets/logo.svg';
 import SearchBar from '../search/SearchBar';
+import CategoryNav from './CategoryNav';
 import MobileMenu from './MobileMenu';
 
 import styles from './Header.module.css';
+import PromotionBanner from './PromotionBanner';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -83,6 +85,9 @@ export default function Header() {
           </span>
         </NavLink>
       </div>
+
+      <CategoryNav />
+      <PromotionBanner />
     </header>
   );
 }
