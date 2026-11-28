@@ -7,6 +7,10 @@ The application allows users to browse products, search, filter and
 sort the catalogue, view product details, manage their shopping cart
 and complete a simulated checkout.
 
+## Live Website
+
+[Visit ShopIT](https://shopit-by-silje.vercel.app/)
+
 ## Features
 
 - Dynamic product catalogue using the Noroff Online Shop API v2
